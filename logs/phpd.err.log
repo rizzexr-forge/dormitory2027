@@ -1,0 +1,249 @@
+[Sun Nov 29 16:45:49 2026] PHP 8.2.36 Development Server (http://127.0.0.1:8088) started
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52811 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52811 [200]: GET /api.php?action=me - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52811 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52812 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52812 [200]: GET /api.php?action=me - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52812 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52813 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52813 [200]: GET /api.php?action=me - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52813 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52814 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52814 [200]: GET /api.php?action=me - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52814 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52815 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52815 [200]: GET /api.php?action=me - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52815 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52816 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52816 [200]: GET /api.php?action=floor_table&floor=5 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52816 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52817 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52817 [200]: GET /api.php?action=floor_table&floor=9 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52817 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52818 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52818 [200]: POST /api.php?action=add_date&floor=5 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52818 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52819 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52819 [200]: GET /api.php?action=add_date&floor=5 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52819 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52820 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52820 [200]: POST /api.php?action=event_add - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52820 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52821 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52821 [200]: GET /api.php?action=event_get&id=0 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52821 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52822 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52822 [200]: GET /api.php?action=events_list - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52822 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52823 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52823 [200]: GET /api.php?action=check - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52823 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52824 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52824 [200]: GET /api.php?action=search_residents&q=%D0%9F%D1%80%D0%B5%D1%81%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2 - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52824 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52825 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52825 [200]: GET /api.php?action=check - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52825 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52826 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52826 [200]: GET /api.php?action=admin_users - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52826 Closing
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52827 Accepted
+[Sun Nov 29 16:45:51 2026] PHP Fatal error:  Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52827 [200]: GET /api.php?action=admin_audit - Cannot redeclare stay_layout_input() (previously declared in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php:18) in D:\MiniAps\miniApp-Dormitory\code\src\actions\relocation.php on line 18
+[Sun Nov 29 16:45:51 2026] 127.0.0.1:52827 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53741 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53741 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53741 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53743 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53743 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53743 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53745 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53745 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53745 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53746 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53746 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53746 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53747 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53747 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53747 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53748 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53748 [200]: GET /api.php?action=floor_table&floor=5
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53748 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53750 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53750 [400]: GET /api.php?action=floor_table&floor=9
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53750 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53752 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53752 [200]: POST /api.php?action=add_date&floor=5
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53752 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53754 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53754 [405]: GET /api.php?action=add_date&floor=5
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53754 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53756 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53756 [200]: POST /api.php?action=event_add
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53756 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53758 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53758 [200]: GET /api.php?action=event_get&id=1
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53758 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53760 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53760 [200]: GET /api.php?action=events_list
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53760 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53762 Accepted
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53762 [200]: GET /api.php?action=check
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53762 Closing
+[Sun Nov 29 16:55:06 2026] 127.0.0.1:53764 Accepted
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53764 [200]: GET /api.php?action=search_residents&q=%D0%9F%D1%80%D0%B5%D1%81%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53764 Closing
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53766 Accepted
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53766 [403]: GET /api.php?action=check
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53766 Closing
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53767 Accepted
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53767 [200]: GET /api.php?action=admin_users
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53767 Closing
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53769 Accepted
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53769 [200]: GET /api.php?action=admin_audit
+[Sun Nov 29 16:55:07 2026] 127.0.0.1:53769 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59376 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59376 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59376 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59378 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59378 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59378 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59381 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59381 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59381 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59382 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59382 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59382 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59383 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59383 [200]: GET /api.php?action=me
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59383 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59384 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59384 [200]: GET /api.php?action=floor_table&floor=5
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59384 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59386 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59386 [400]: GET /api.php?action=floor_table&floor=9
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59386 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59388 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59388 [200]: POST /api.php?action=add_date&floor=5
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59388 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59390 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59390 [405]: GET /api.php?action=add_date&floor=5
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59390 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59392 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59392 [200]: POST /api.php?action=event_add
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59392 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59394 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59394 [200]: GET /api.php?action=event_get&id=2
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59394 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59396 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59396 [200]: GET /api.php?action=events_list
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59396 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59398 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59398 [200]: GET /api.php?action=check
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59398 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59400 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59400 [200]: GET /api.php?action=search_residents&q=%D0%9F%D1%80%D0%B5%D1%81%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59400 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59402 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59402 [403]: GET /api.php?action=check
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59402 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59403 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59403 [200]: GET /api.php?action=admin_users
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59403 Closing
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59405 Accepted
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59405 [200]: GET /api.php?action=admin_audit
+[Sun Nov 29 16:55:59 2026] 127.0.0.1:59405 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63377 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63377 [200]: GET /
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63377 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63378 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63378 [200]: GET /assets/css/app.css
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63378 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63379 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63380 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63379 [200]: GET /assets/js/api.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63380 [200]: GET /assets/js/app.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63381 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63379 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63380 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63381 [200]: GET /assets/js/table.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63382 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63381 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63383 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63382 [200]: GET /assets/js/events.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63383 [200]: GET /assets/js/check.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63382 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63384 Accepted
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63383 Closing
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63384 [200]: GET /assets/js/admin.js
+[Sun Nov 29 17:08:00 2026] 127.0.0.1:63384 Closing
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63386 Accepted
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63386 [200]: GET /api.php?action=me
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63386 Closing
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63387 Accepted
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63387 [404]: GET /favicon.ico - No such file or directory
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63387 Closing
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63388 Accepted
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63389 Accepted
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63388 [200]: GET /assets/fonts/inter-cyrillic-900-normal.woff2
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63389 [200]: GET /assets/fonts/inter-latin-900-normal.woff2
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63388 Closing
+[Sun Nov 29 17:08:01 2026] 127.0.0.1:63389 Closing
+[Sun Nov 29 17:09:03 2026] 127.0.0.1:63407 Accepted
+[Sun Nov 29 17:09:03 2026] 127.0.0.1:63407 [200]: GET /api.php?action=me
+[Sun Nov 29 17:09:03 2026] 127.0.0.1:63407 Closing
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63425 Accepted
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63425 [200]: GET /api.php?action=me
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63425 Closing
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63426 Accepted
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63426 [200]: GET /assets/fonts/inter-cyrillic-600-normal.woff2
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63427 Accepted
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63427 [200]: GET /assets/fonts/inter-latin-600-normal.woff2
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63426 Closing
+[Sun Nov 29 17:10:06 2026] 127.0.0.1:63427 Closing
+[Sun Nov 29 17:10:23 2026] 127.0.0.1:63431 Accepted
+[Sun Nov 29 17:10:23 2026] 127.0.0.1:63431 [200]: GET /api.php?action=me
+[Sun Nov 29 17:10:23 2026] 127.0.0.1:63431 Closing
+[Sun Nov 29 17:10:39 2026] 127.0.0.1:63440 Accepted
+[Sun Nov 29 17:10:39 2026] 127.0.0.1:63440 [200]: GET /api.php?action=me
+[Sun Nov 29 17:10:39 2026] 127.0.0.1:63440 Closing
+[Sun Nov 29 17:11:12 2026] 127.0.0.1:63449 Accepted
+[Sun Nov 29 17:11:12 2026] 127.0.0.1:63449 [200]: GET /api.php?action=floor_table&floor=5
+[Sun Nov 29 17:11:12 2026] 127.0.0.1:63449 Closing
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54011 Accepted
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54011 [200]: POST /api.php?action=mark
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54011 Closing
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54013 Accepted
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54013 [200]: GET /api.php?action=floor_table&floor=5
+[Sun Nov 29 17:12:27 2026] 127.0.0.1:54013 Closing
+[Sun Nov 29 17:12:42 2026] 127.0.0.1:54017 Accepted
+[Sun Nov 29 17:12:42 2026] 127.0.0.1:54017 [200]: GET /api.php?action=debit_info&id=5
+[Sun Nov 29 17:12:42 2026] 127.0.0.1:54017 Closing
+[Sun Nov 29 17:12:57 2026] 127.0.0.1:54022 Accepted
+[Sun Nov 29 17:12:57 2026] 127.0.0.1:54022 [200]: GET /api.php?action=check
+[Sun Nov 29 17:12:57 2026] 127.0.0.1:54022 Closing
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54033 Accepted
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54033 [200]: POST /api.php?action=event_add
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54033 Closing
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54035 Accepted
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54035 [200]: POST /api.php?action=event_add
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54035 Closing
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54037 Accepted
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54037 [200]: GET /api.php?action=events_list
+[Sun Nov 29 17:13:36 2026] 127.0.0.1:54037 Closing
