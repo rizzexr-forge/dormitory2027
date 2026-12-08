@@ -1,0 +1,6 @@
+config/config.php
+logs/
+tests/
+tz/
+.playwright-cli/
+.mimocode/
