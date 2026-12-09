@@ -170,7 +170,7 @@ async function renderAdminPositions(root) {
   });
   panel.appendChild(sel);
 
-  const formWrap = el('div', { class: 'list', style: { marginTop: '12px' } });
+  const formWrap = el('div', { class: 'list' });
   panel.appendChild(formWrap);
 
   function renderForm() {
@@ -253,7 +253,7 @@ async function renderAdminAccess(root) {
   });
   panel.appendChild(sel);
 
-  const boxes = el('div', { style: { marginTop: '12px' } });
+  const boxes = el('div', {});
   const floorBoxes = {};
   [5, 4, 3, 2].forEach((f) => {
     const cb = el('input', { type: 'checkbox' });
@@ -430,7 +430,7 @@ async function renderAdminRelocations(root) {
   ]);
 
   const searchBox = el('div', { class: 'search-results' });
-  panel.appendChild(el('div', { class: 'field', style: { marginTop: '12px' } }, [
+  panel.appendChild(el('div', { class: 'field' }, [
     el('label', { text: 'Поиск жильца' }),
     el('input', {
       class: 'input',
@@ -604,7 +604,7 @@ async function renderAdminAudit(root) {
   const panel = el('div', { class: 'card pad' }, [
     el('div', { class: 'title', text: 'Журнал' })
   ]);
-  const row = el('div', { class: 'btn-row', style: { marginTop: '12px' } });
+  const row = el('div', { class: 'btn-row' });
   const fFrom = el('input', { class: 'input', type: 'date' });
   const fTo = el('input', { class: 'input', type: 'date' });
   const fAction = el('input', { class: 'input', type: 'text', placeholder: 'action (mark, create_debit...)' });

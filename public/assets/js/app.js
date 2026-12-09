@@ -139,44 +139,31 @@ const ICONS = {
   fine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
   history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  house: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
   admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
 };
 
-function iconBox(name) {
-  const div = el('div', { class: 'ico' });
-  div.innerHTML = ICONS[name] || '';
-  return div;
-}
+const TILE_BACK_SVG = '<svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>';
 
-/** Строка-действие: иконка, подпись, шеврон. */
-function actionRow(opts) {
-  return el('div', {
-    class: 'action ' + (opts.tint || 'tint-gray'),
-    onclick: opts.onclick
-  }, [
-    iconBox(opts.icon),
-    el('div', { class: 'grow' }, [
-      el('div', { class: 'label', text: opts.label }),
-      opts.meta ? el('div', { class: 'meta', text: opts.meta }) : null
-    ]),
-    el('div', { class: 'chev', html: ICONS.chevron, style: { width: '20px', height: '20px' } })
-  ]);
-}
-
-/** Верхняя панель экрана. */
+/**
+ * Заголовок экрана — карточка с кнопкой «назад» (как на «Выборе этажа»).
+ * Весь блок — кнопка назад; без истории — просто заголовок.
+ */
 function topbar(title, subtitle) {
-  return el('div', { class: 'topbar' }, [
-    App.stack.length > 1 ? el('div', {
-      class: 'back',
-      onclick: () => App.back(),
-      html: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'
-    }) : null,
-    el('div', {}, [
-      el('div', { class: 'title', text: title }),
-      subtitle ? el('div', { class: 'sub', text: subtitle }) : null
-    ]),
-    el('div', { class: 'grow' })
+  const canBack = App.stack.length > 1;
+  return el('section', {
+    class: 'section-heading' + (canBack ? '' : ' static'),
+    role: canBack ? 'button' : null,
+    'aria-label': canBack ? 'Назад' : null,
+    onclick: canBack ? () => App.back() : null
+  }, [
+    canBack ? el('span', { class: 'back-icon', 'aria-hidden': 'true', html: TILE_BACK_SVG }) : null,
+    el('span', { class: 'heading-copy' }, [
+      el('span', { class: 'heading-title', text: title }),
+      subtitle ? el('span', { class: 'heading-description', text: subtitle }) : null
+    ])
   ]);
 }
 
@@ -293,19 +280,45 @@ Screens.noAccess = function (root, params) {
 // Главный экран
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Главный экран — по макету pages.example/main.html (стили в home.css)
+// ---------------------------------------------------------------------------
+
+function homeMenuItem(item) {
+  return el('div', {
+    class: 'menu-item',
+    onclick: item.onclick
+  }, [
+    el('span', { class: 'icon-tile ' + item.tile, html: ICONS[item.icon] || '' }),
+    el('span', { class: 'menu-copy' }, [
+      el('span', { class: 'menu-name', text: item.name }),
+      el('span', { class: 'menu-description', text: item.desc })
+    ])
+  ]);
+}
+
+function homeMenuGroup(items, modifier) {
+  return el('section', { class: 'menu-group' + (modifier ? ' ' + modifier : '') },
+    items.map(homeMenuItem));
+}
+
 Screens.home = function (root) {
   const me = App.me;
   const floors = me.managed_floors || [];
 
-  root.appendChild(topbar('Общежитие', me.user.fio));
+  const screen = el('div', { class: 'screen' });
+  const main = el('main', {});
 
-  // Кнопки «Четырёхчасовые» и «Мероприятия»
-  root.appendChild(el('div', { class: 'card' }, [
-    actionRow({
+  // Имя — строго «Фамилия И.» (не «И. Фамилия» и не «Имя Фамилия»)
+  const initial = (me.user.first_name || '').slice(0, 1);
+  main.appendChild(el('h1', { text: me.user.last_name + ' ' + initial + '.' }));
+
+  main.appendChild(homeMenuGroup([
+    {
       icon: 'grid',
-      tint: 'tint-violet',
-      label: 'Четырёхчасовые',
-      meta: floors.length === 1 ? ('Этаж ' + floors[0]) : 'Таблица по этажам',
+      tile: 'purple',
+      name: 'Четырехчасовые',
+      desc: 'в таблицах по этажам',
       onclick: () => {
         if (floors.length === 1) {
           App.go('floor', { floor: floors[0] });
@@ -313,68 +326,89 @@ Screens.home = function (root) {
           App.go('floorSelect', {});
         }
       }
-    }),
-    actionRow({
+    },
+    {
       icon: 'calendar',
-      tint: 'tint-green',
-      label: 'Мероприятия',
-      meta: 'Список и участники',
+      tile: 'lime',
+      name: 'Мероприятия',
+      desc: 'списки и участники',
       onclick: () => App.go('events', {})
-    })
+    }
   ]));
 
-  // Заметный отступ, затем «Списать» и «Штраф»
-  root.appendChild(el('div', { class: 'section-gap' }));
-
-  root.appendChild(el('div', { class: 'card' }, [
-    actionRow({
+  main.appendChild(homeMenuGroup([
+    {
       icon: 'minus',
-      tint: 'tint-orange',
-      label: 'Списать',
-      meta: 'Выдать половинки жильцу',
+      tile: 'orange',
+      name: 'Списать',
+      desc: 'половинку четырехчасовой',
       onclick: () => App.go('debit', {})
-    }),
-    actionRow({
+    },
+    {
       icon: 'fine',
-      tint: 'tint-red',
-      label: 'Штраф',
-      meta: 'Забрать половинку с баланса',
+      tile: 'red',
+      name: 'Штраф',
+      desc: 'за проступки',
       onclick: () => App.go('fine', {})
-    })
-  ]));
+    }
+  ], 'second'));
 
-  // «Проверить» и «История списаний»
-  root.appendChild(el('div', { class: 'card' }, [
-    actionRow({
+  main.appendChild(homeMenuGroup([
+    {
       icon: 'check',
-      tint: 'tint-blue',
-      label: 'Проверить',
-      meta: 'Половинки и мероприятия по общаге',
+      tile: 'blue',
+      name: 'Проверить',
+      desc: 'статистику',
       onclick: () => App.go('check', {})
-    }),
-    actionRow({
+    },
+    {
       icon: 'history',
-      tint: 'tint-orange',
-      label: 'История списаний',
-      meta: 'Баланс и операции по жильцу',
+      tile: 'teal',
+      name: 'История списаний',
+      desc: 'списания и баланс',
       onclick: () => App.go('history', {})
-    })
-  ]));
+    }
+  ], 'third'));
 
   if (me.is_admin) {
-    root.appendChild(el('div', { class: 'card' }, [
-      actionRow({
+    main.appendChild(homeMenuGroup([
+      {
         icon: 'admin',
-        tint: 'tint-gray',
-        label: 'Админ-панель',
-        meta: 'Пользователи, жильцы, журнал',
+        tile: 'gray',
+        name: 'Админ-панель',
+        desc: 'для админа',
         onclick: () => App.go('admin', {})
-      })
-    ]));
+      }
+    ], 'fourth'));
   }
+
+  screen.appendChild(main);
+  root.appendChild(screen);
 };
+
+// ---------------------------------------------------------------------------
+// Тема приложения — по теме Telegram на устройстве (см. tokens.css)
+// ---------------------------------------------------------------------------
+
+function applyTheme() {
+  const tg = Api.tg();
+  let scheme = tg && tg.colorScheme;
+  if (scheme !== 'light' && scheme !== 'dark') {
+    scheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light'
+      : 'dark';
+  }
+  document.documentElement.dataset.theme = scheme;
+}
 
 // Запуск после загрузки всех скриптов
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
   App.start();
 });
+
+applyTheme();
+const tgForTheme = Api.tg();
+if (tgForTheme && tgForTheme.onEvent) {
+  tgForTheme.onEvent('themeChanged', applyTheme);
+}

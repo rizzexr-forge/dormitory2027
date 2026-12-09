@@ -5,79 +5,133 @@
  * Квадрат ставится вручную: фиолетовый — «Засчитать по ФИО»,
  * оранжевый — «Засч. списанную» с баланса жильца.
  * Оранжевый остаётся оранжевым навсегда, соседние не склеиваются.
+ *
+ * Таблица — по макету pages.example/таблица четырехчасовой.html (home.css).
  */
 
-/** Один квадрат = одна запись: без склейки соседних оранжевых. */
+const SCHEDULE_NAME_W = 148;
+const SCHEDULE_SLOT_W = 60;
+
+const TILE_PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14"/></svg>';
+
+/** Класс квадрата: фиолетовый → purple, оранжевый → orange, пустые — без класса. */
+function cellClassOf(c) {
+  if (c.color === 'orange') return 'cell orange';
+  if (c.color === 'violet') return 'cell purple';
+  return 'cell';
+}
+
+/** Ячейки одной строки: одна ячейка = одна запись, без склейки. */
 function buildRowCells(cells, meta) {
   return cells.map((c) => {
-    const div = el('div', { class: 'cell ' + c.color });
+    const span = el('span', { class: cellClassOf(c) });
     if (c.color === 'orange') {
-      div.addEventListener('click', () => meta.onOrangeClick(c));
+      span.addEventListener('click', () => meta.onOrangeClick(c));
     } else if (c.source === 'mark') {
-      div.addEventListener('click', () => meta.onMarkClick(c));
+      span.addEventListener('click', () => meta.onMarkClick(c));
     } else if (c.source === 'miss' || c.source === 'empty') {
-      div.addEventListener('click', () => meta.onEmptyClick(c));
+      span.addEventListener('click', () => meta.onEmptyClick(c));
     }
-    return div;
+    return el('td', { class: 'slot' + (c.mandatory ? ' mandatory' : '') }, [span]);
   });
 }
 
+function fillEmptyCells(row, from, to) {
+  for (let i = from; i < to; i++) {
+    row.appendChild(el('td', { class: 'slot' }));
+  }
+}
+
 // ---------------------------------------------------------------------------
-// Выбор этажа: кнопки 5, 4, 3, 2
+// Выбор этажа — по макету pages.example/выбор этажа.html (стили в home.css)
 // ---------------------------------------------------------------------------
 
 Screens.floorSelect = function (root) {
-  root.appendChild(topbar('Этаж', 'Выберите этаж общежития'));
-  const grid = el('div', {
-    style: {
-      display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
-      gap: '12px'
-    }
-  });
-  [5, 4, 3, 2].forEach((f) => {
-    grid.appendChild(el('button', {
-      class: 'btn primary',
+  const screen = el('div', { class: 'screen' });
+  const main = el('main', {});
+
+  // Заголовок раздела — целиком кнопка «назад»
+  main.appendChild(el('section', {
+    class: 'section-heading',
+    role: 'button',
+    'aria-label': 'Назад',
+    onclick: () => App.back()
+  }, [
+    el('span', {
+      class: 'back-icon',
+      'aria-hidden': 'true',
+      html: '<svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>'
+    }),
+    el('span', { class: 'heading-copy' }, [
+      el('span', { class: 'heading-title', text: 'Этаж' }),
+      el('span', { class: 'heading-description', text: 'выберите этаж общежития' })
+    ])
+  ]));
+
+  // Список этажей
+  const list = el('nav', { class: 'floor-list', 'aria-label': 'Этажи' });
+  [2, 3, 4, 5].forEach((f) => {
+    list.appendChild(el('div', {
+      class: 'floor',
       text: 'Этаж ' + f,
-      style: { minHeight: '76px', fontSize: '18px', fontWeight: '900' },
       onclick: () => App.go('floor', { floor: f })
     }));
   });
-  root.appendChild(el('div', { class: 'card pad' }, [grid]));
+  main.appendChild(list);
+
+  screen.appendChild(main);
+  root.appendChild(screen);
 };
 
 // ---------------------------------------------------------------------------
-// Таблица этажа
+// Таблица этажа — по макету pages.example/таблица четырехчасовой.html
 // ---------------------------------------------------------------------------
 
 Screens.floor = async function (root, params) {
   const floor = params.floor;
   const canManage = App.me.is_admin || (App.me.managed_floors || []).indexOf(floor) !== -1;
 
-  const top = el('div', { class: 'floor-bar' }, [
-    el('button', {
-      class: 'btn dark',
-      text: 'Сменить этаж',
-      onclick: () => App.replace('floorSelect', {})
-    }),
-    el('div', { class: 'title', text: 'Этаж ' + floor })
-  ]);
-  if (canManage) {
-    top.appendChild(el('div', { class: 'grow', style: { flex: '1' } }));
-    top.appendChild(el('button', {
-      class: 'btn primary',
-      text: '+ Дата',
-      onclick: () => openAddDate(floor, () => App.replace('floor', { floor: floor }))
-    }));
-  }
-  root.appendChild(top);
+  const screen = el('div', { class: 'screen' });
+  const main = el('main', {});
+  screen.appendChild(main);
+  root.appendChild(screen);
 
-  const boardWrap = el('div', {});
-  root.appendChild(boardWrap);
+  // Даты этажа для точек в календаре; заполняются после загрузки таблицы
+  let markedDates = {};
+
+  // Заголовок: целиком кнопка «назад», справа «+» — добавить дату
+  main.appendChild(el('section', {
+    class: 'section-heading',
+    role: 'button',
+    'aria-label': 'Назад',
+    onclick: () => App.back()
+  }, [
+    el('span', { class: 'back-icon', 'aria-hidden': 'true', html: TILE_BACK_SVG }),
+    el('span', { class: 'heading-copy' }, [
+      el('span', { class: 'heading-title', text: floor + ' Этаж' }),
+      el('span', { class: 'heading-description', text: 'четырехчасовые' })
+    ]),
+    canManage ? el('button', {
+      class: 'add-tile',
+      'aria-label': 'Добавить дату',
+      html: TILE_PLUS_SVG,
+      onclick: (e) => {
+        e.stopPropagation();
+        openAddDate(floor, () => App.replace('floor', { floor: floor }), markedDates);
+      }
+    }) : null
+  ]));
 
   const data = await Api.get('floor_table', { floor: floor });
   if (!data.ok) {
-    boardWrap.appendChild(el('div', { class: 'card pad hint', text: data.error || 'Не удалось загрузить таблицу' }));
+    main.appendChild(el('div', {
+      class: 'section-heading',
+      style: { marginTop: '20px', cursor: 'default' }
+    }, [
+      el('span', { class: 'heading-copy' }, [
+        el('span', { class: 'heading-description', text: data.error || 'Не удалось загрузить таблицу' })
+      ])
+    ]));
     return;
   }
 
@@ -89,20 +143,16 @@ Screens.floor = async function (root, params) {
     canManage: canManage,
     columns: 0
   };
+  markedDates = markedMap(state.dates);
 
   const board = renderBoard(state);
-  boardWrap.appendChild(board.el);
+  main.appendChild(board.el);
 
   // Открыть на сегодняшней дате, иначе на ближайшей будущей или последней прошедшей
   const target = targetColumn(state);
   if (target > 0) {
     requestAnimationFrame(() => {
-      const nameEl = board.el.querySelector('.name');
-      const dateEls = board.el.querySelectorAll('.row.head .date');
-      const dateEl = dateEls[target];
-      if (dateEl && nameEl) {
-        board.el.scrollLeft = Math.max(0, dateEl.offsetLeft - nameEl.offsetWidth);
-      }
+      board.el.scrollLeft = Math.max(0, target * SCHEDULE_SLOT_W);
     });
   }
 
@@ -128,81 +178,72 @@ function targetColumn(state) {
 }
 
 function renderBoard(state) {
-  const grid = el('div', { class: 'grid' });
-
-  // Красный фон обязательных столбцов
-  state.dates.forEach((d, i) => {
-    if (!d.is_mandatory) return;
-    const stripe = el('div', { class: 'mandatory-stripe' });
-    stripe.style.left = 'calc(var(--name-w) + ' + i + ' * (var(--sq) + var(--gap)) - var(--gap) / 2)';
-    grid.appendChild(stripe);
-  });
-
-  // Шапка
   const maxCols = Math.max(
     state.dates.length + 3,
     ...state.residents.map((r) => r.cells.length)
   );
   state.columns = maxCols;
 
-  const headCells = el('div', { class: 'cells' });
+  const table = el('table', { class: 'schedule', 'aria-label': 'Таблица четырехчасовых' });
+
+  // Ширина колонок
+  const colgroup = el('colgroup');
+  colgroup.appendChild(el('col', { class: 'name-col' }));
+  for (let i = 0; i < maxCols; i++) {
+    colgroup.appendChild(el('col', { class: 'slot-col' }));
+  }
+  table.appendChild(colgroup);
+  table.style.width = (SCHEDULE_NAME_W + SCHEDULE_SLOT_W * maxCols) + 'px';
+
+  // Шапка: ФИО + даты
+  const headRow = el('tr');
+  headRow.appendChild(el('th', { text: 'ФИО' }));
   for (let i = 0; i < maxCols; i++) {
     const d = state.dates[i];
-    const dateEl = el('div', { class: 'date' });
+    const th = el('th', { class: d && d.is_mandatory ? 'mandatory' : '' });
     if (d) {
-      dateEl.appendChild(el('span', { text: d.day }));
-      dateEl.appendChild(el('span', { text: d.month }));
-      dateEl.addEventListener('click', () => openDateInfo(state, d, i));
+      th.appendChild(el('span', { class: 'd', text: d.day }));
+      th.appendChild(el('span', { class: 'd', text: d.month }));
+      th.addEventListener('click', () => openDateInfo(state, d, i));
     }
-    headCells.appendChild(dateEl);
+    headRow.appendChild(th);
   }
-  grid.appendChild(el('div', { class: 'row head' }, [
-    el('div', { class: 'name' }, [el('div', { class: 'fio', text: 'ФИО' })]),
-    headCells
-  ]));
+  table.appendChild(el('thead', {}, [headRow]));
 
   // Строки жильцов
-  const rowCells = [];
+  const tbody = el('tbody');
+  const bodyRows = [];
   state.residents.forEach((r) => {
-    const cellsWrap = el('div', { class: 'cells' });
+    const tr = el('tr');
+    tr.appendChild(el('td', { class: 'person' }, [
+      el('span', { class: 'person-name', text: r.fio }),
+      el('span', { class: 'person-id', text: String(r.resident.room) })
+    ]));
     const meta = {
       onMarkClick: (c) => onMarkClick(state, r, c),
       onEmptyClick: (c) => onEmptyClick(state, r, c),
       onOrangeClick: (c) => onOrangeClick(state, r, c)
     };
-    const nodes = buildRowCells(r.cells, meta);
-    nodes.forEach((n) => cellsWrap.appendChild(n));
-    // выравнивание строк по числу колонок
-    for (let i = r.cells.length; i < maxCols; i++) {
-      cellsWrap.appendChild(el('div', { class: 'cell black' }));
-    }
-    rowCells.push(cellsWrap);
-
-    grid.appendChild(el('div', { class: 'row' }, [
-      el('div', { class: 'name' }, [
-        el('div', { class: 'fam', text: r.fio }),
-        el('div', { class: 'room', text: String(r.resident.room) })
-      ]),
-      cellsWrap
-    ]));
+    buildRowCells(r.cells, meta).forEach((td) => tr.appendChild(td));
+    fillEmptyCells(tr, r.cells.length, maxCols);
+    tbody.appendChild(tr);
+    bodyRows.push(tr);
   });
+  table.appendChild(tbody);
 
-  const board = el('div', { class: 'board' }, [grid]);
-  return { el: board, grid: grid, headCells: headCells, rowCells: rowCells };
+  const wrap = el('div', { class: 'table-window' }, [table]);
+  return { el: wrap, table: table, colgroup: colgroup, headRow: headRow, bodyRows: bodyRows };
 }
 
 /** Дозагрузка пустых квадратов справа. */
 function extendBoard(state, board, n) {
   const newCols = state.columns + n;
-  for (let i = state.columns; i < newCols; i++) {
-    board.headCells.appendChild(el('div', { class: 'date' }));
+  for (let i = 0; i < n; i++) {
+    board.colgroup.appendChild(el('col', { class: 'slot-col' }));
+    board.headRow.appendChild(el('th'));
+    board.bodyRows.forEach((tr) => tr.appendChild(el('td', { class: 'slot' })));
   }
-  // У каждой строки число логических колонок уже равно state.columns
-  board.rowCells.forEach((wrap) => {
-    for (let i = 0; i < n; i++) {
-      wrap.appendChild(el('div', { class: 'cell black' }));
-    }
-  });
+  board.table.style.width = (SCHEDULE_NAME_W + SCHEDULE_SLOT_W * newCols) + 'px';
   state.columns = newCols;
 }
 
@@ -243,7 +284,7 @@ function onEmptyClick(state, resident, c) {
 
   const actions = [
     {
-      label: 'Засчитать — ' + resident.fio,
+      label: 'Засчитать',
       kind: 'primary',
       onClick: () => {
         Api.post('mark', {
@@ -350,61 +391,181 @@ function formatDate(iso) {
  * Чекбокс «Обязательная»: прошедшую дату нельзя сделать обязательной.
  * Уже обязательную в прошлом разрешаем снять (обратный переход не ограничен).
  */
-function bindMandatoryLock(inputs, today) {
-  const dateInput = inputs.date;
-  const cb = inputs.is_mandatory;
-  if (!dateInput || !cb) return;
-  const hint = el('div', {
-    class: 'hint',
-    text: 'Прошедшую дату нельзя сделать обязательной',
-    style: { display: 'none', marginTop: '6px' }
-  });
-  cb.closest('label').after(hint);
-  function sync() {
-    const past = !!dateInput.value && dateInput.value < today;
-    const lock = past && !cb.checked;
-    cb.disabled = lock;
-    hint.style.display = lock ? 'block' : 'none';
-    if (lock) cb.checked = false;
-  }
-  dateInput.addEventListener('change', sync);
-  dateInput.addEventListener('input', sync);
-  cb.addEventListener('change', sync);
-  sync();
+// ---------------------------------------------------------------------------
+// Оверлей выбора даты — по макету pages.example/calendar.html
+// ---------------------------------------------------------------------------
+
+const MONTHS_NOM = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+function isoOf(y, m, d) {
+  return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 }
 
-function openAddDate(floor, onDone) {
-  const today = (App.me && App.me.today) || '';
-  const modal = showModal({
-    title: 'Новая дата',
-    fields: [
-      { name: 'date', label: 'Дата', type: 'date' },
-      { name: 'is_mandatory', label: 'Обязательная (штрафная)', type: 'checkbox', checked: false }
-    ],
-    actions: [
-      {
-        label: 'Добавить',
-        kind: 'primary',
-        onClick: (v) => {
-          if (!v.date) {
-            toast('Укажите дату');
-            return true;
-          }
-          Api.post('add_date', {
-            floor: floor,
-            date: v.date,
-            is_mandatory: !!v.is_mandatory,
-            request_id: Api.requestId()
-          }).then((res) => {
-            if (!res.ok) toast(res.error || 'Не удалось добавить');
-            else onDone();
-          });
-        }
-      },
-      { label: 'Отмена', kind: 'ghost', onClick: () => {} }
-    ]
+/** Даты этажа в карту {Y-m-d: обязательная?} — точки в календаре. */
+function markedMap(dates) {
+  const map = {};
+  (dates || []).forEach((d) => { map[d.date] = !!d.is_mandatory; });
+  return map;
+}
+
+/**
+ * Выбор даты: пилюля с датой, календарь (точки — уже занятые даты этажа),
+ * переключатель «Обязательная», кнопки действия.
+ * opts: { date, today, mandatory, marked, submitLabel, onSubmit(date, mandatory) }
+ */
+function showDatePicker(opts) {
+  const today = opts.today || '';
+  const marked = opts.marked || {};
+  let selected = opts.date || today;
+  let mandatory = !!opts.mandatory;
+  let view = selected.split('-').map(Number); // [y, m, d]
+
+  const back = el('div', { class: 'date-back' });
+  const pill = el('div', { class: 'date-pill' });
+  const monthTitle = el('h2', {});
+  const grid = el('div', { class: 'cal-grid' });
+  const switchEl = el('div', { class: 'switch' });
+  const hint = el('div', {
+    class: 'date-hint',
+    text: 'Прошедшую дату нельзя сделать обязательной',
+    style: { display: 'none' }
   });
-  bindMandatoryLock(modal.inputs, today);
+
+  function renderPill() {
+    const p = selected.split('-').map(Number);
+    pill.textContent = p[2] + ' ' + MONTHS_GEN[p[1] - 1] + ' ' + p[0];
+  }
+
+  function renderCal() {
+    const y = view[0];
+    const m = view[1];
+    monthTitle.textContent = MONTHS_NOM[m - 1] + ' ' + y;
+    clear(grid);
+    ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].forEach((d) => {
+      grid.appendChild(el('div', { class: 'dow', text: d }));
+    });
+    const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m, 0).getDate();
+    for (let i = 0; i < offset; i++) {
+      grid.appendChild(el('div', { class: 'pad' }));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = isoOf(y, m, d);
+      const dow = (offset + d - 1) % 7;
+      const cls = ['day'];
+      if (dow >= 5) cls.push('we');
+      if (marked[iso] !== undefined) {
+        cls.push('dim', 'mark');
+        if (marked[iso]) cls.push('mand'); // обязательная — красная точка
+      }
+      if (iso === selected) cls.push('sel');
+      grid.appendChild(el('div', {
+        class: cls.join(' '),
+        text: String(d),
+        onclick: () => {
+          selected = iso;
+          renderPill();
+          renderCal();
+          syncToggle();
+        }
+      }));
+    }
+    // Резерв до 6 недель: заглушки держат высоту — интерфейс не скачет
+    for (let i = offset + daysInMonth; i < 42; i++) {
+      grid.appendChild(el('div', { class: 'pad' }));
+    }
+  }
+
+  function isLocked() {
+    return selected < today && !mandatory;
+  }
+
+  function syncToggle() {
+    switchEl.classList.toggle('on', mandatory);
+    switchEl.classList.toggle('locked', isLocked());
+    hint.style.display = isLocked() ? 'block' : 'none';
+  }
+
+  switchEl.addEventListener('click', () => {
+    if (isLocked()) return; // прошедшую нельзя сделать обязательной
+    mandatory = !mandatory;
+    syncToggle();
+  });
+
+  function shiftMonth(step) {
+    let y = view[0];
+    let m = view[1] + step;
+    if (m < 1) { m = 12; y--; }
+    if (m > 12) { m = 1; y++; }
+    view = [y, m, view[2]];
+    renderCal();
+  }
+
+  const sheet = el('div', { class: 'date-sheet' }, [
+    pill,
+    el('div', { class: 'cal' }, [
+      el('div', { class: 'cal-head' }, [
+        monthTitle,
+        el('button', { class: 'cal-nav', text: '‹', 'aria-label': 'Предыдущий месяц', onclick: () => shiftMonth(-1) }),
+        el('button', { class: 'cal-nav', text: '›', 'aria-label': 'Следующий месяц', onclick: () => shiftMonth(1) })
+      ]),
+      grid
+    ]),
+    el('div', { class: 'toggle-row' }, [
+      el('div', {}, [
+        el('div', { class: 't1', text: 'Обязательная' }),
+        el('div', { class: 't2', text: 'штрафная' })
+      ]),
+      switchEl
+    ]),
+    hint,
+    el('button', {
+      class: 'btn primary',
+      text: opts.submitLabel || 'Добавить',
+      onclick: () => {
+        back.remove();
+        opts.onSubmit(selected, mandatory);
+      }
+    }),
+    el('button', {
+      class: 'btn ghost',
+      text: 'Отмена',
+      onclick: () => back.remove()
+    })
+  ]);
+
+  back.appendChild(sheet);
+  back.addEventListener('click', (e) => {
+    if (e.target === back) back.remove();
+  });
+
+  renderPill();
+  renderCal();
+  syncToggle();
+  document.body.appendChild(back);
+}
+
+function openAddDate(floor, onDone, marked) {
+  const today = (App.me && App.me.today) || '';
+  showDatePicker({
+    date: today,
+    today: today,
+    mandatory: false,
+    marked: marked || {},
+    submitLabel: 'Добавить',
+    onSubmit: (date, mandatory) => {
+      Api.post('add_date', {
+        floor: floor,
+        date: date,
+        is_mandatory: mandatory,
+        request_id: Api.requestId()
+      }).then((res) => {
+        if (!res.ok) toast(res.error || 'Не удалось добавить');
+        else onDone();
+      });
+    }
+  });
 }
 
 function openDateInfo(state, d, colIndex) {
@@ -444,49 +605,37 @@ function marksWarning(res) {
 }
 
 function openEditDate(state, d) {
-  const modal = showModal({
-    title: 'Изменить дату',
-    fields: [
-      { name: 'date', label: 'Дата', type: 'date', value: d.date },
-      { name: 'is_mandatory', label: 'Обязательная (штрафная)', type: 'checkbox', checked: !!d.is_mandatory }
-    ],
-    actions: [
-      {
-        label: 'Сохранить',
-        kind: 'primary',
-        onClick: (v) => {
-          if (!v.date) {
-            toast('Укажите дату');
-            return true;
+  showDatePicker({
+    date: d.date,
+    today: state.today,
+    mandatory: !!d.is_mandatory,
+    marked: markedMap(state.dates),
+    submitLabel: 'Сохранить',
+    onSubmit: (date, mandatory) => {
+      const run = (confirmed) => {
+        Api.post('update_date', {
+          id: d.id,
+          date: date,
+          is_mandatory: !!mandatory,
+          confirmed_delete_marks: !!confirmed,
+          request_id: Api.requestId()
+        }).then((res) => {
+          if (!res.ok) {
+            toast(res.error || 'Не удалось сохранить');
+          } else if (res.need_confirm_marks) {
+            confirmModal(
+              'Перенести в будущее?',
+              marksWarning(res),
+              'Перенести'
+            ).then((yes) => { if (yes) run(true); });
+          } else {
+            App.replace('floor', { floor: state.floor });
           }
-          const run = (confirmed) => {
-            Api.post('update_date', {
-              id: d.id,
-              date: v.date,
-              is_mandatory: !!v.is_mandatory,
-              confirmed_delete_marks: !!confirmed,
-              request_id: Api.requestId()
-            }).then((res) => {
-              if (!res.ok) {
-                toast(res.error || 'Не удалось сохранить');
-              } else if (res.need_confirm_marks) {
-                confirmModal(
-                  'Перенести в будущее?',
-                  marksWarning(res),
-                  'Перенести'
-                ).then((yes) => { if (yes) run(true); });
-              } else {
-                App.replace('floor', { floor: state.floor });
-              }
-            });
-          };
-          run(false);
-        }
-      },
-      { label: 'Отмена', kind: 'ghost', onClick: () => {} }
-    ]
+        });
+      };
+      run(false);
+    }
   });
-  bindMandatoryLock(modal.inputs, state.today);
 }
 
 function doCancelDate(state, d) {

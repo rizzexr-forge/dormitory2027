@@ -38,6 +38,11 @@ Screens.events = async function (root) {
       class: 'item ' + (ev.is_offsite ? 'offsite' : 'ondorm'),
       onclick: () => App.go('event', { id: ev.id })
     }, [
+      el('div', {
+        class: 'avatar',
+        'aria-hidden': 'true',
+        html: ev.is_offsite ? ICONS.pin : ICONS.house
+      }),
       el('div', { class: 'grow' }, [
         el('div', { class: 'name-txt', text: ev.title }),
         el('div', { class: 'meta', text: formatDate(ev.date) + ' · участников: ' + ev.participants })

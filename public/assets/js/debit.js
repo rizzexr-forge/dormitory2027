@@ -109,7 +109,7 @@ Screens.debit = function (root) {
       comment
     ]));
 
-    card.appendChild(el('div', { class: 'btn-row', style: { marginTop: '18px' } }, [
+    card.appendChild(el('div', { class: 'btn-row' }, [
       el('button', {
         class: 'btn primary block',
         text: 'Списать',
@@ -202,7 +202,7 @@ Screens.fine = function (root) {
       text: 'С баланса будет забрана одна половинка. Кто, когда и с каким комментарием — в историю и журнал.'
     }));
 
-    card.appendChild(el('div', { class: 'btn-row', style: { marginTop: '18px' } }, [
+    card.appendChild(el('div', { class: 'btn-row' }, [
       el('button', {
         class: 'btn primary block',
         text: 'Забрать половинку',
