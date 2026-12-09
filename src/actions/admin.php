@@ -419,17 +419,14 @@ function action_admin_resident_add(array $ctx, array $body): array
         $stmt->execute([':r' => $room, ':l' => $lastName, ':f' => $firstName, ':p' => $patronymic]);
         $residentId = (int)$pdo->lastInsertId();
 
-        // Новый жилец: белые квадраты на датах до дня добавления
-        $yesterday = date('Y-m-d', strtotime($today . ' -1 day'));
+        // Новый жилец: проживание с сегодняшнего дня
         $stmt = $pdo->prepare(
-            'INSERT INTO stays (resident_id, floor, started_on, white_until, carried)
-             VALUES (:r, :f, :s, :w, 0)'
+            'INSERT INTO stays (resident_id, floor, started_on) VALUES (:r, :f, :s)'
         );
         $stmt->execute([
             ':r' => $residentId,
             ':f' => room_floor($room),
             ':s' => $today,
-            ':w' => $yesterday,
         ]);
         $stayId = (int)$pdo->lastInsertId();
 
@@ -486,8 +483,9 @@ function action_admin_resident_update(array $ctx, array $body): array
         if ($newRoom !== (int)$resident['room']) {
             $stay = active_stay($pdo, $id);
             if ($stay) {
-                // relocation_core: внутри этажа — только комната, иначе переселение с переносом
-                $result = relocation_core($pdo, $resident, $stay, $newRoom, (int)$ctx['user']['id'], app_today());
+                // relocation_core: внутри этажа — только комната, иначе переселение
+                // с JSON-историей и чистой строкой на новом этаже
+                $result = relocation_core($pdo, $resident, $stay, $newRoom, $ctx['user'], app_today());
                 $relocated = !$result['same_floor'];
             } else {
                 $stmt = $pdo->prepare('UPDATE residents SET room = :room WHERE id = :id');
@@ -547,8 +545,9 @@ function action_admin_resident_archive(array $ctx, array $body): array
 }
 
 /**
- * Восстановление работает как заселение с переносом:
- * N и оранжевые сохраняются.
+ * Восстановление из архива: чистое проживание с сегодняшнего дня.
+ * Старое проживание закрывается без JSON-файла; баланс половинок
+ * сохраняется — он привязан к жильцу.
  */
 function action_admin_resident_restore(array $ctx, array $body): array
 {
@@ -573,21 +572,21 @@ function action_admin_resident_restore(array $ctx, array $body): array
         $resident = resident_row($pdo, $id);
         $stay = active_stay($pdo, $id);
         if ($stay) {
-            relocation_core($pdo, $resident, $stay, (int)$resident['room'], (int)$ctx['user']['id'], $today);
-        } else {
-            // Проживание уже закрыто: просто заселение заново
-            $yesterday = date('Y-m-d', strtotime($today . ' -1 day'));
-            $stmt = $pdo->prepare(
-                'INSERT INTO stays (resident_id, floor, started_on, white_until, carried)
-                 VALUES (:r, :f, :s, :w, 0)'
-            );
-            $stmt->execute([
-                ':r' => $id,
-                ':f' => room_floor((int)$resident['room']),
-                ':s' => $today,
-                ':w' => $yesterday,
-            ]);
+            $stmt = $pdo->prepare('UPDATE stays SET ended_at = :now, moved_by = :u WHERE id = :id');
+            $stmt->execute([':now' => app_now(), ':u' => $ctx['user']['id'], ':id' => (int)$stay['id']]);
         }
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO stays (resident_id, floor, started_on, moved_by)
+             VALUES (:r, :f, :s, :u)'
+        );
+        $stmt->execute([
+            ':r' => $id,
+            ':f' => room_floor((int)$resident['room']),
+            ':s' => $today,
+            ':u' => $ctx['user']['id'],
+        ]);
+
         $stmt = $pdo->prepare('UPDATE residents SET archived_at = NULL WHERE id = :id');
         $stmt->execute([':id' => $id]);
         audit($pdo, $ctx['user']['id'], 'resident_restore', 'resident', $id, [

@@ -13,7 +13,8 @@ function action_floor_table(array $ctx, array $query): array
     $today = app_today();
     $data = floor_table_data(db(), $floor, $today);
 
-    // Число отметок и оранжевых на каждую дату — для предупреждения при отмене/переносе
+    // Число отметок и оранжевых на каждую дату — для предупреждения при отмене/переносе.
+    // Только активные проживания: закрытые не удаляются и не возвращаются.
     $counts = [];
     if ($data['residents']) {
         $stayIds = array_map(static fn($r) => $r['stay']['id'], $data['residents']);
@@ -54,7 +55,11 @@ function action_date_info(array $ctx, array $query): array
     require_floor($ctx['user'], $ctx['managed'], (int)$d['floor']);
 
     $stmt = db()->prepare(
-        "SELECT kind, COUNT(*) AS c FROM attendance WHERE duty_date_id = :id GROUP BY kind"
+        "SELECT a.kind, COUNT(*) AS c
+         FROM attendance a
+         JOIN stays s ON s.id = a.stay_id AND s.ended_at IS NULL
+         WHERE a.duty_date_id = :id
+         GROUP BY a.kind"
     );
     $stmt->execute([':id' => $id]);
     $markCount = 0;
@@ -85,6 +90,11 @@ function action_add_date(array $ctx, array $body): array
     $date = req_date_str($body, 'date');
     $isMandatory = opt_bool($body, 'is_mandatory') ?? false;
     $requestId = req_request_id($body);
+
+    $today = app_today();
+    if ($isMandatory && $date < $today) {
+        throw new ValidationException('Прошедшую дату нельзя сделать обязательной');
+    }
 
     $pdo = db();
     $pdo->beginTransaction();
@@ -127,7 +137,10 @@ function action_add_date(array $ctx, array $body): array
 
 /**
  * Удаление отметок и оранжевых квадратов даты (отмена даты или перенос
- * в будущее). Оранжевые половинки возвращаются на баланс (date_return).
+ * в будущее). Только активные проживания: отметки и оранжевые закрытых
+ * проживаний (после переселения) не трогаются, половинки с них на баланс
+ * не возвращаются — их история лежит в JSON-файле переселения.
+ * Оранжевые активных проживаний возвращаются на баланс (date_return).
  *
  * @return array{marks_deleted:int, oranges_deleted:int}
  */
@@ -136,6 +149,7 @@ function clear_date_attendance(PDO $pdo, int $dateId, ?int $userId): array
     $stmt = $pdo->prepare(
         "SELECT a.id, a.kind, a.debit_unit_id, u.resident_id
          FROM attendance a
+         JOIN stays s ON s.id = a.stay_id AND s.ended_at IS NULL
          LEFT JOIN debit_units u ON u.id = a.debit_unit_id
          WHERE a.duty_date_id = :id"
     );
@@ -144,7 +158,9 @@ function clear_date_attendance(PDO $pdo, int $dateId, ?int $userId): array
 
     // Порядок блокировок как в spend_debit: сначала строки жильцов
     $residentIds = [];
+    $attendanceIds = [];
     foreach ($rows as $row) {
+        $attendanceIds[] = (int)$row['id'];
         if ($row['resident_id'] !== null) {
             $residentIds[] = (int)$row['resident_id'];
         }
@@ -175,8 +191,9 @@ function clear_date_attendance(PDO $pdo, int $dateId, ?int $userId): array
         balance_log_add($pdo, $residentId, 'date_return', 1, null, $dutyDate, $userId);
     }
 
-    if ($rows) {
-        $pdo->prepare('DELETE FROM attendance WHERE duty_date_id = :id')->execute([':id' => $dateId]);
+    if ($attendanceIds) {
+        $in = implode(',', array_fill(0, count($attendanceIds), '?'));
+        $pdo->prepare("DELETE FROM attendance WHERE id IN ($in)")->execute($attendanceIds);
     }
 
     return ['marks_deleted' => $marksDeleted, 'oranges_deleted' => $orangesDeleted];
@@ -206,9 +223,31 @@ function action_update_date(array $ctx, array $body): array
     $confirmed = opt_bool($body, 'confirmed_delete_marks') ?? false;
 
     $today = app_today();
+
+    // Переход обычная → обязательная: только сегодня/в будущем (по итоговой
+    // паре «новая дата, новый флаг») и только без оранжевых на дате.
+    // Обязательная → обычная и перенос уже обязательной не ограничиваются.
+    $wasMandatory = (bool)$d['is_mandatory'];
+    if ($newMandatory && !$wasMandatory) {
+        if ($newDate < $today) {
+            throw new ValidationException('Прошедшую дату нельзя сделать обязательной');
+        }
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM attendance WHERE duty_date_id = :id AND kind = 'debit'");
+        $stmt->execute([':id' => $id]);
+        if ((int)$stmt->fetchColumn() > 0) {
+            throw new ValidationException('На дате есть списанные половинки — сначала снимите их');
+        }
+    }
+
     $willClearMarks = $newDate > $today;
 
-    $stmt = $pdo->prepare("SELECT kind, COUNT(*) AS c FROM attendance WHERE duty_date_id = :id GROUP BY kind");
+    $stmt = $pdo->prepare(
+        "SELECT a.kind, COUNT(*) AS c
+         FROM attendance a
+         JOIN stays s ON s.id = a.stay_id AND s.ended_at IS NULL
+         WHERE a.duty_date_id = :id
+         GROUP BY a.kind"
+    );
     $stmt->execute([':id' => $id]);
     $markCount = 0;
     $orangeCount = 0;
@@ -278,7 +317,13 @@ function action_cancel_date(array $ctx, array $body): array
     }
     require_floor($ctx['user'], $ctx['managed'], (int)$d['floor']);
 
-    $stmt = $pdo->prepare("SELECT kind, COUNT(*) AS c FROM attendance WHERE duty_date_id = :id GROUP BY kind");
+    $stmt = $pdo->prepare(
+        "SELECT a.kind, COUNT(*) AS c
+         FROM attendance a
+         JOIN stays s ON s.id = a.stay_id AND s.ended_at IS NULL
+         WHERE a.duty_date_id = :id
+         GROUP BY a.kind"
+    );
     $stmt->execute([':id' => $id]);
     $markCount = 0;
     $orangeCount = 0;

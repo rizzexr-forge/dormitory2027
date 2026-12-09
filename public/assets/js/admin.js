@@ -450,7 +450,7 @@ async function renderAdminRelocations(root) {
       list.appendChild(el('div', { class: 'item' }, [
         el('div', { class: 'grow' }, [
           el('div', { class: 'name-txt', text: h.resident + ' → этаж ' + h.floor + ', к. ' + h.room }),
-          el('div', { class: 'meta', text: h.ended_at + (h.moved_by ? ' · ' + h.moved_by : '') + ' · N=' + h.carried })
+          el('div', { class: 'meta', text: h.ended_at + (h.moved_by ? ' · ' + h.moved_by : '') })
         ])
       ]));
     });
@@ -485,16 +485,16 @@ function openRelocate(resident) {
               toast(p.error || 'Не удалось');
               return;
             }
-            const lines = p.same_floor
-              ? [
-                resident.fio + ': комната ' + resident.room + ' → ' + p.new_room,
-                'Этаж не меняется — изменится только комната.'
-              ]
-              : [
-                resident.fio + ': этаж ' + p.floor + ' → ' + p.new_floor + ', комната ' + p.new_room,
-                'Отработано половинок (N): ' + p.n,
-                'Баланс половинок сохранится: ' + p.balance
-              ];
+            const lines = [
+              resident.fio + ': этаж ' + p.floor + ' → ' + p.new_floor + ', комната ' + resident.room + ' → ' + p.new_room
+            ];
+            if (!p.same_floor) {
+              lines.push(
+                'История на старом этаже (отметок: ' + p.mark_count
+                + ', списанных: ' + p.orange_count + ') будет сохранена в файл'
+              );
+              lines.push('Баланс половинок сохранится: ' + p.balance);
+            }
             showModal({
               title: 'Подтвердить переселение',
               textLines: lines,
@@ -577,7 +577,7 @@ async function renderAdminArchive(root) {
         onclick: () => {
           confirmModal(
             'Восстановить?',
-            'Жилец вернётся как при заселении с переносом: N и баланс половинок сохранятся.',
+            'Жилец вернётся с чистой строкой на сегодня. Баланс половинок сохранится.',
             'Восстановить'
           ).then((yes) => {
             if (!yes) return;

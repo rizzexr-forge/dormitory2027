@@ -29,7 +29,6 @@ body{background:#1A1A1A;color:#FFF;font-family:Inter,system-ui,-apple-system,Rob
 .violet{background:#7300FF;border-color:#A963FF}
 .dark{background:#0E0020;border-color:#1E0042}
 .orange{background:#FF5900;border-color:#FF8863}
-.white{background:#FFF;border-color:#FFF}
 .mandatory-stripe{position:absolute;top:0;bottom:0;width:calc(var(--sq) + var(--gap));background:rgba(255,60,60,.12);pointer-events:none}
 @media (max-width:600px){:root{--name-w:136px}.name{padding-left:12px}}
 
@@ -90,6 +89,8 @@ body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 .btn.primary:hover{background:#7D14FF}
 .btn.dark{background:#23232B;border-color:#2E2E38}
 .btn.dark:hover{background:#2A2A34}
+.btn.orange{background:#FF5900;border-color:#FF8863;color:#FFF}
+.btn.orange:hover{background:#FF6A1A}
 .btn.danger{background:rgba(255,60,60,.13);border-color:rgba(255,60,60,.32);color:#FF8B8B}
 .btn.ghost{background:transparent;border-color:#2B2B33;color:#B8B8C0}
 .btn.block{display:flex;width:100%}

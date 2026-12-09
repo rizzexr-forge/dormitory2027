@@ -141,7 +141,7 @@ function action_create_fine(array $ctx, array $body): array
 
 /**
  * «Засч. списанную»: тратит одну половинку с баланса на дату (оранжевый).
- * Проверки как у отметки плюс «не в белой зоне» и «не обязательная».
+ * Проверки как у отметки плюс «не обязательная» и «ячейка свободна».
  */
 function action_spend_debit(array $ctx, array $body): array
 {
@@ -178,11 +178,6 @@ function action_spend_debit(array $ctx, array $body): array
     }
     if ((bool)$d['is_mandatory']) {
         throw new ValidationException('На обязательную дату списанную половинку ставить нельзя');
-    }
-    // Белая зона: время до заселения на этаж
-    $whiteUntil = $stay['white_until'] !== null ? (string)$stay['white_until'] : null;
-    if ($whiteUntil !== null && $whiteUntil !== '' && $d['duty_date'] <= $whiteUntil) {
-        throw new ValidationException('Дата в белом отрезке');
     }
 
     $stmt = $pdo->prepare('SELECT id FROM attendance WHERE stay_id = :s AND duty_date_id = :d');
@@ -272,6 +267,9 @@ function action_unspend_debit(array $ctx, array $body): array
     $row = $stmt->fetch();
     if (!$row) {
         throw new ValidationException('На половинке нет оранжевого квадрата');
+    }
+    if ($row['ended_at'] !== null) {
+        throw new ConflictException('Проживание закрыто');
     }
     require_floor($ctx['user'], $ctx['managed'], (int)$row['floor']);
 

@@ -79,7 +79,9 @@ CREATE TABLE residents (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================
--- Проживания (заселение на этаж)
+-- Проживания (заселение на этаж).
+-- Переноса «N / белых отрезков» нет: при переезде на другой этаж
+-- старое проживание закрывается, новое начинается с чистой строки.
 -- ============================================================
 CREATE TABLE stays (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -87,8 +89,6 @@ CREATE TABLE stays (
   floor TINYINT UNSIGNED NOT NULL,
   started_on DATE NOT NULL,
   ended_at DATETIME NULL DEFAULT NULL,
-  white_until DATE NULL DEFAULT NULL,
-  carried INT UNSIGNED NOT NULL DEFAULT 0,
   moved_by INT UNSIGNED NULL DEFAULT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),

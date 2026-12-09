@@ -260,7 +260,7 @@ function onEmptyClick(state, resident, c) {
   if (!isMandatory) {
     actions.push({
       label: 'Засч. списанную',
-      kind: 'dark',
+      kind: balance === 0 ? 'dark' : 'orange',
       disabled: balance === 0,
       onClick: () => {
         Api.post('spend_debit', {
@@ -346,8 +346,36 @@ function formatDate(iso) {
 // Даты: добавление, изменение, отмена
 // ---------------------------------------------------------------------------
 
+/**
+ * Чекбокс «Обязательная»: прошедшую дату нельзя сделать обязательной.
+ * Уже обязательную в прошлом разрешаем снять (обратный переход не ограничен).
+ */
+function bindMandatoryLock(inputs, today) {
+  const dateInput = inputs.date;
+  const cb = inputs.is_mandatory;
+  if (!dateInput || !cb) return;
+  const hint = el('div', {
+    class: 'hint',
+    text: 'Прошедшую дату нельзя сделать обязательной',
+    style: { display: 'none', marginTop: '6px' }
+  });
+  cb.closest('label').after(hint);
+  function sync() {
+    const past = !!dateInput.value && dateInput.value < today;
+    const lock = past && !cb.checked;
+    cb.disabled = lock;
+    hint.style.display = lock ? 'block' : 'none';
+    if (lock) cb.checked = false;
+  }
+  dateInput.addEventListener('change', sync);
+  dateInput.addEventListener('input', sync);
+  cb.addEventListener('change', sync);
+  sync();
+}
+
 function openAddDate(floor, onDone) {
-  showModal({
+  const today = (App.me && App.me.today) || '';
+  const modal = showModal({
     title: 'Новая дата',
     fields: [
       { name: 'date', label: 'Дата', type: 'date' },
@@ -376,6 +404,7 @@ function openAddDate(floor, onDone) {
       { label: 'Отмена', kind: 'ghost', onClick: () => {} }
     ]
   });
+  bindMandatoryLock(modal.inputs, today);
 }
 
 function openDateInfo(state, d, colIndex) {
@@ -415,7 +444,7 @@ function marksWarning(res) {
 }
 
 function openEditDate(state, d) {
-  showModal({
+  const modal = showModal({
     title: 'Изменить дату',
     fields: [
       { name: 'date', label: 'Дата', type: 'date', value: d.date },
@@ -430,7 +459,6 @@ function openEditDate(state, d) {
             toast('Укажите дату');
             return true;
           }
-          const future = v.date > state.today;
           const run = (confirmed) => {
             Api.post('update_date', {
               id: d.id,
@@ -458,6 +486,7 @@ function openEditDate(state, d) {
       { label: 'Отмена', kind: 'ghost', onClick: () => {} }
     ]
   });
+  bindMandatoryLock(modal.inputs, state.today);
 }
 
 function doCancelDate(state, d) {

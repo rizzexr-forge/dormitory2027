@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 /**
  * «Проверить»: таблица по всей общаге.
- * «Половинки» — квадратики, которые стоят по факту: перенесённые,
- * фиолетовые отметки вне белого отрезка и оранжевые квадраты.
- * Обязательные не считаются. «Мероприятия» — посещённые начиная с даты.
+ * «Половинки» — квадратики, которые стоят по факту: фиолетовые отметки
+ * и оранжевые квадраты на обычных датах. Обязательные не считаются.
+ * «Мероприятия» — посещённые начиная с даты.
  */
 
 require_once __DIR__ . '/common.php';
@@ -16,7 +16,7 @@ function action_check(array $ctx, array $query): array
     $today = app_today();
 
     $stmt = $pdo->query(
-        'SELECT s.id AS stay_id, s.resident_id, s.floor, s.started_on, s.white_until, s.carried,
+        'SELECT s.id AS stay_id, s.resident_id, s.floor, s.started_on,
                 r.id AS rid, r.room, r.last_name, r.first_name
          FROM stays s
          JOIN residents r ON r.id = s.resident_id
@@ -91,11 +91,6 @@ function action_check(array $ctx, array $query): array
         $residentId = (int)$r['rid'];
         $floor = (int)$r['floor'];
         $layout = layout_stay(
-            [
-                'started_on' => $r['started_on'],
-                'white_until' => $r['white_until'],
-                'carried' => (int)$r['carried'],
-            ],
             $floorDates[$floor] ?? [],
             $attendance[$stayId]['marks'] ?? [],
             $attendance[$stayId]['oranges'] ?? [],

@@ -1,6 +1,16 @@
+# Секреты и рабочие файлы — в git не кладутся
 config/config.php
-logs/
-tests/
+config/config.test.php
+logs/*
+!logs/.gitkeep
+storage/
+*.log
+
+# Мусор отладочных прогонов
+tests/_init_*
+tests/_restyle_tmp.js
+
+# Локальные инструменты и задачи
 tz/
 .playwright-cli/
 .mimocode/

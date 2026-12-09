@@ -157,7 +157,6 @@ function active_stay(PDO $pdo, int $residentId): ?array
     $s['id'] = (int)$s['id'];
     $s['resident_id'] = (int)$s['resident_id'];
     $s['floor'] = (int)$s['floor'];
-    $s['carried'] = (int)$s['carried'];
     return $s;
 }
 
@@ -290,7 +289,7 @@ function floor_table_data(PDO $pdo, int $floor, string $today): array
     $dateIds = array_map(static fn($d) => $d['id'], $dates);
 
     $stmt = $pdo->prepare(
-        'SELECT s.id AS stay_id, s.resident_id, s.floor, s.started_on, s.white_until, s.carried,
+        'SELECT s.id AS stay_id, s.resident_id, s.floor, s.started_on,
                 r.id AS rid, r.room, r.last_name, r.first_name, r.patronymic
          FROM stays s
          JOIN residents r ON r.id = s.resident_id
@@ -349,11 +348,6 @@ function floor_table_data(PDO $pdo, int $floor, string $today): array
         $stayId = (int)$r['stay_id'];
         $residentId = (int)$r['rid'];
         $layout = layout_stay(
-            [
-                'started_on' => $r['started_on'],
-                'white_until' => $r['white_until'],
-                'carried' => (int)$r['carried'],
-            ],
             $layoutDates,
             $attendance[$stayId]['marks'] ?? [],
             $attendance[$stayId]['oranges'] ?? [],
@@ -371,8 +365,6 @@ function floor_table_data(PDO $pdo, int $floor, string $today): array
             'stay' => [
                 'id' => $stayId,
                 'started_on' => $r['started_on'],
-                'white_until' => $r['white_until'],
-                'carried' => (int)$r['carried'],
             ],
             'balance' => $balances[$residentId] ?? 0,
             'cells' => $layout['cells'],
@@ -419,15 +411,4 @@ function search_residents(PDO $pdo, string $q, int $limit = 20): array
         ];
     }
     return $out;
-}
-
-/**
- * N для переселения: сколько половинок отработано.
- * Обычные отметки вне белого отрезка, оранжевые квадраты в таблице
- * и ранее перенесённые. Обязательные не считаются. То же число, что
- * «Отработано» в таблице и в «Проверить».
- */
-function relocation_n(array $stay, array $dates, array $marks, array $oranges, string $today): int
-{
-    return layout_stay($stay, $dates, $marks, $oranges, $today)['worked'];
 }

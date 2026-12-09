@@ -10,7 +10,8 @@ function app_config(): array
 {
     static $config = null;
     if ($config === null) {
-        $path = __DIR__ . '/../config/config.php';
+        // DORM_CONFIG — путь к конфигу для тестов (см. config.test.example.php)
+        $path = getenv('DORM_CONFIG') ?: (__DIR__ . '/../config/config.php');
         if (!is_file($path)) {
             throw new RuntimeException('Нет config/config.php — скопируйте config.example.php и заполните');
         }
