@@ -33,16 +33,20 @@ Screens.check = async function (root) {
       el('th', { text: 'Комната' }),
       el('th', { text: 'ФИО' }),
       el('th', { text: 'Половинки' }),
+      el('th', { text: 'Баланс' }),
       el('th', { text: 'Мероприятия' })
     ])
   ]));
   const tbody = el('tbody');
   const rowRefs = [];
   res.rows.forEach((r) => {
+    // Баланс: 0 — обычным цветом, 1 и больше — оранжевым
+    const balStyle = r.balance > 0 ? { color: 'var(--tile-orange)' } : null;
     const tr = el('tr', { dataset: { room: String(r.room), last: (r.last_name || '').toLowerCase() } }, [
       el('td', { class: 'strong', text: String(r.room) }),
       el('td', { class: 'strong', text: r.fio }),
       el('td', { text: String(r.worked) }),
+      el('td', { text: String(r.balance), style: balStyle }),
       el('td', { text: String(r.events) })
     ]);
     tbody.appendChild(tr);

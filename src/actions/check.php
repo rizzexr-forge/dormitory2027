@@ -5,6 +5,7 @@ declare(strict_types=1);
  * «Проверить»: таблица по всей общаге.
  * «Половинки» — квадратики, которые стоят по факту: фиолетовые отметки
  * и оранжевые квадраты на обычных датах. Обязательные не считаются.
+ * «Баланс» — списанные половинки, которые ещё не потрачены.
  * «Мероприятия» — посещённые начиная с даты.
  */
 
@@ -28,6 +29,7 @@ function action_check(array $ctx, array $query): array
     $residentIds = array_map(static fn($r) => (int)$r['rid'], $rows);
 
     $attendance = [];
+    $balances = [];
     if ($stayIds) {
         $in = implode(',', array_fill(0, count($stayIds), '?'));
         $stmt = $pdo->prepare(
@@ -48,6 +50,17 @@ function action_check(array $ctx, array $query): array
             } else {
                 $attendance[$stayId]['marks'][$dateId] = true;
             }
+        }
+
+        $inR = implode(',', array_fill(0, count($residentIds), '?'));
+        $stmt = $pdo->prepare(
+            "SELECT resident_id, COUNT(*) AS c FROM debit_units
+             WHERE resident_id IN ($inR) AND spent_attendance_id IS NULL AND removed_at IS NULL
+             GROUP BY resident_id"
+        );
+        $stmt->execute($residentIds);
+        foreach ($stmt->fetchAll() as $row) {
+            $balances[(int)$row['resident_id']] = (int)$row['c'];
         }
     }
 
@@ -103,6 +116,7 @@ function action_check(array $ctx, array $query): array
             'last_name' => $r['last_name'],
             'first_name' => $r['first_name'],
             'worked' => $layout['worked'],
+            'balance' => $balances[$residentId] ?? 0,
             'events' => $eventsVisited[$residentId] ?? 0,
         ];
     }
