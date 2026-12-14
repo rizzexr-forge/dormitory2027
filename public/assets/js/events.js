@@ -132,13 +132,16 @@ Screens.event = async function (root, params) {
           class: 'item-btn danger',
           text: 'Убрать',
           onclick: () => {
-            Api.post('event_remove_participant', {
-              event_id: ev.id,
-              resident_id: p.id,
-              request_id: Api.requestId()
-            }).then((x) => {
-              if (!x.ok) toast(x.error || 'Не удалось');
-              else App.replace('event', { id: ev.id });
+            confirmDigitsModal('Убрать участника?', p.fio + ', комната ' + p.room, 'Подтвердить').then((yes) => {
+              if (!yes) return;
+              Api.post('event_remove_participant', {
+                event_id: ev.id,
+                resident_id: p.id,
+                request_id: Api.requestId()
+              }).then((x) => {
+                if (!x.ok) toast(x.error || 'Не удалось');
+                else App.replace('event', { id: ev.id });
+              });
             });
           }
         }));

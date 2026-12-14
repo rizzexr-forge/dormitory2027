@@ -128,6 +128,41 @@ function confirmModal(title, text, okLabel) {
   });
 }
 
+/**
+ * Подтверждение вводом трёх сгенерированных цифр — от случайных нажатий.
+ * resolve(true) — код введён верно, resolve(false) — отмена.
+ * При неверном коде окно остаётся открытым.
+ */
+function confirmDigitsModal(title, text, okLabel) {
+  return new Promise((resolve) => {
+    const code = String(Math.floor(100 + Math.random() * 900));
+    showModal({
+      title: title,
+      textLines: [text, 'Код подтверждения: ' + code],
+      fields: [{ name: 'code', label: 'Введите 3 цифры', type: 'text', placeholder: code }],
+      actions: [
+        {
+          label: okLabel || 'Подтвердить',
+          kind: 'primary',
+          onClick: (v) => {
+            if ((v.code || '').trim() === code) {
+              resolve(true);
+            } else {
+              toast('Код не совпадает');
+              return true;
+            }
+          }
+        },
+        {
+          label: 'Отмена',
+          kind: 'ghost',
+          onClick: () => resolve(false)
+        }
+      ]
+    });
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Иконки (inline SVG, обводка currentColor)
 // ---------------------------------------------------------------------------

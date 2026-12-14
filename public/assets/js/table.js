@@ -146,14 +146,21 @@ Screens.floor = async function (root, params) {
   markedDates = markedMap(state.dates);
 
   const board = renderBoard(state);
+  state.boardEl = board.el;
   main.appendChild(board.el);
 
-  // Открыть на сегодняшней дате, иначе на ближайшей будущей или последней прошедшей
-  const target = targetColumn(state);
-  if (target > 0) {
-    requestAnimationFrame(() => {
-      board.el.scrollLeft = Math.max(0, target * SCHEDULE_SLOT_W);
-    });
+  // После отметки возвращаем доску в прежнюю позицию;
+  // при входе — на сегодняшнюю дату, иначе на ближайшую будущую или последнюю прошедшую
+  if (params.scrollLeft != null) {
+    board.el.scrollLeft = params.scrollLeft;
+    window.scrollTo(0, params.scrollTop || 0);
+  } else {
+    const target = targetColumn(state);
+    if (target > 0) {
+      requestAnimationFrame(() => {
+        board.el.scrollLeft = Math.max(0, target * SCHEDULE_SLOT_W);
+      });
+    }
   }
 
   // Пустые квадраты подгружаются по мере прокрутки
@@ -251,6 +258,15 @@ function extendBoard(state, board, n) {
 // Действия по клетке
 // ---------------------------------------------------------------------------
 
+/** Перерисовать этаж, не теряя прокрутку доски (после отметки квадрата). */
+function refreshFloor(state) {
+  App.replace('floor', {
+    floor: state.floor,
+    scrollLeft: state.boardEl.scrollLeft,
+    scrollTop: window.scrollY
+  });
+}
+
 /** Фиолетовая отметка: снять с подтверждением. */
 function onMarkClick(state, resident, c) {
   if (!state.canManage) return;
@@ -262,7 +278,7 @@ function onMarkClick(state, resident, c) {
       request_id: Api.requestId()
     }).then((res) => {
       if (!res.ok) toast(res.error || 'Не удалось');
-      else App.replace('floor', { floor: state.floor });
+      else refreshFloor(state);
     });
   });
 }
@@ -293,7 +309,7 @@ function onEmptyClick(state, resident, c) {
           request_id: Api.requestId()
         }).then((res) => {
           if (!res.ok) toast(res.error || 'Не удалось');
-          else App.replace('floor', { floor: state.floor });
+          else refreshFloor(state);
         });
       }
     }
@@ -310,7 +326,7 @@ function onEmptyClick(state, resident, c) {
           request_id: Api.requestId()
         }).then((res) => {
           if (!res.ok) toast(res.error || 'Не удалось');
-          else App.replace('floor', { floor: state.floor });
+          else refreshFloor(state);
         });
       }
     });
@@ -355,7 +371,7 @@ function onOrangeClick(state, resident, c) {
               request_id: Api.requestId()
             }).then((r2) => {
               if (!r2.ok) toast(r2.error || 'Не удалось');
-              else App.replace('floor', { floor: state.floor });
+              else refreshFloor(state);
             });
           });
         }
